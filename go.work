@@ -1,0 +1,13 @@
+go 1.22
+
+use (
+	./services/gateway
+	./services/case-manager
+	./services/evidence-service
+	./services/graph-service
+	./services/bank-service
+	./services/graph-syncer
+	./services/notification-hub
+	./services/notification-service
+	./shared/go
+)

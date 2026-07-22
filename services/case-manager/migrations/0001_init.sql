@@ -1,0 +1,51 @@
+-- DB Initialization schema
+
+CREATE TABLE IF NOT EXISTS cases (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(50) NOT NULL,
+    severity_score NUMERIC(3,2) NOT NULL,
+    investigator_id UUID,
+    version INT NOT NULL DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS complaints (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    case_id UUID NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+    reporter_phone VARCHAR(20) NOT NULL,
+    suspect_phone VARCHAR(20) NOT NULL,
+    report_text TEXT NOT NULL,
+    occurred_at TIMESTAMP WITH TIME ZONE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS evidence (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    case_id UUID NOT NULL REFERENCES cases(id) ON DELETE RESTRICT,
+    file_name VARCHAR(255) NOT NULL,
+    file_hash_sha256 CHAR(64) NOT NULL UNIQUE,
+    worm_storage_url VARCHAR(512) NOT NULL,
+    verification_status VARCHAR(30) NOT NULL DEFAULT 'PENDING'
+);
+
+CREATE TABLE IF NOT EXISTS holds (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    case_id UUID NOT NULL REFERENCES cases(id) ON DELETE RESTRICT,
+    bank_code VARCHAR(20) NOT NULL,
+    account_hash CHAR(64) NOT NULL,
+    hold_status VARCHAR(30) NOT NULL DEFAULT 'PENDING'
+);
+
+CREATE TABLE IF NOT EXISTS timelines (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    case_id UUID NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+    event VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS notes (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    case_id UUID NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+    note TEXT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

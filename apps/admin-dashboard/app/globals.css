@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(224, 71%, 4%);
+  --color-surface-base: rgba(10, 15, 30, 0.70);
+  --color-surface-border: rgba(255, 255, 255, 0.08);
+  --color-surface-highlight: rgba(255, 255, 255, 0.12);
+  --color-brand-primary: hsl(210, 100%, 50%);
+  --color-brand-accent: hsl(180, 100%, 45%);
+  --color-state-danger: hsl(0, 100%, 50%);
+  --color-state-warning: hsl(35, 100%, 50%);
+  --color-state-success: hsl(142, 70%, 45%);
+  --color-state-info: hsl(215, 100%, 50%);
+}
+
+:root {
+  --background: hsl(224, 71%, 4%);
+  --foreground: hsl(210, 40%, 98%);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  background: rgba(10, 15, 30, 0.70);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel-highlight {
+  background: rgba(10, 15, 30, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+}

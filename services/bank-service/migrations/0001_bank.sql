@@ -1,0 +1,28 @@
+-- Banking management schemas
+
+CREATE TABLE IF NOT EXISTS bank_accounts (
+    id VARCHAR(50) PRIMARY KEY,
+    account_number VARCHAR(30) NOT NULL UNIQUE,
+    ifsc CHAR(11) NOT NULL,
+    account_name VARCHAR(100) NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'ACTIVE',
+    risk_index NUMERIC(3,2) NOT NULL DEFAULT 0.00,
+    version INT NOT NULL DEFAULT 1,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS bank_transactions (
+    id VARCHAR(50) PRIMARY KEY,
+    account_id VARCHAR(50) NOT NULL REFERENCES bank_accounts(id) ON DELETE CASCADE,
+    amount NUMERIC(12,2) NOT NULL,
+    recipient_hash CHAR(64) NOT NULL,
+    occurred_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS freeze_requests (
+    id VARCHAR(50) PRIMARY KEY,
+    account_id VARCHAR(50) NOT NULL REFERENCES bank_accounts(id) ON DELETE CASCADE,
+    hold_id VARCHAR(50) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    requested_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

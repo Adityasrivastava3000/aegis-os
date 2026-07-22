@@ -1,0 +1,19 @@
+-- Evidence management schemas
+
+CREATE TABLE IF NOT EXISTS evidence (
+    id VARCHAR(50) PRIMARY KEY,
+    case_id VARCHAR(50) NOT NULL,
+    file_name VARCHAR(255) NOT NULL,
+    file_hash_sha256 CHAR(64) NOT NULL UNIQUE,
+    worm_storage_url VARCHAR(512) NOT NULL,
+    verification_status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
+    uploaded_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS chain_of_custody (
+    id VARCHAR(50) PRIMARY KEY,
+    evidence_id VARCHAR(50) NOT NULL REFERENCES evidence(id) ON DELETE CASCADE,
+    action VARCHAR(100) NOT NULL,
+    performed_by VARCHAR(100) NOT NULL,
+    timestamp TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

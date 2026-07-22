@@ -1,0 +1,30 @@
+{
+  "name": "aegis-platform",
+  "version": "1.0.0",
+  "description": "Monorepo for Aegis OS Digital Public Safety Platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:citizen": "npm run dev --workspace=apps/citizen-portal",
+    "dev:police": "npm run dev --workspace=apps/investigator-dashboard",
+    "dev:admin": "npm run dev --workspace=apps/admin-dashboard",
+    "dev:bank": "npm run dev --workspace=apps/bank-portal",
+    "build:citizen": "npm run build --workspace=apps/citizen-portal",
+    "build:police": "npm run build --workspace=apps/investigator-dashboard",
+    "build:admin": "npm run build --workspace=apps/admin-dashboard",
+    "build:bank": "npm run build --workspace=apps/bank-portal",
+    "lint": "eslint \"apps/**/*.ts\" \"apps/**/*.tsx\" \"packages/**/*.ts\"",
+    "test:frontend": "jest"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "markdown-pdf": "^11.0.0"
+  }
+}

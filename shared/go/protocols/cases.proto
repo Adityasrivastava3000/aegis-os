@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package protocols;
+
+option go_package = "github.com/aegis-os/platform/shared/go/protocols";
+
+service CaseManagerService {
+  rpc CreateCase (CreateCaseRequest) returns (CaseResponse);
+  rpc GetCase (GetCaseRequest) returns (CaseResponse);
+  rpc AssignInvestigator (AssignCaseRequest) returns (CaseResponse);
+  rpc CloseCase (CloseCaseRequest) returns (CaseResponse);
+}
+
+message CreateCaseRequest {
+  string status = 1;
+  double severity_score = 2;
+}
+
+message GetCaseRequest {
+  string case_id = 1;
+}
+
+message AssignCaseRequest {
+  string case_id = 1;
+  string investigator_id = 2;
+}
+
+message CloseCaseRequest {
+  string case_id = 1;
+}
+
+message CaseResponse {
+  string case_id = 1;
+  string created_at = 2;
+  string updated_at = 3;
+  string status = 4;
+  double severity_score = 5;
+  string investigator_id = 6;
+}
