@@ -42,8 +42,8 @@ func (s *Service) InitUpload(ctx context.Context, caseID, fileName string) (stri
 	key := "upload:session:" + uploadID
 
 	session := map[string]string{
-		"case_id":    caseID,
-		"file_name":  fileName,
+		"case_id":     caseID,
+		"file_name":   fileName,
 		"chunk_count": "0",
 	}
 

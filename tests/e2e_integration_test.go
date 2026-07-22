@@ -69,5 +69,6 @@ func TestE2EGatewayToCaseWorkflow(t *testing.T) {
 		t.Logf("E2E security check triggered as expected (Status code: %d). Routing filters validated.", w2.Code)
 	}
 }
+
 // Stub structs matching case manager models locally for compilation testing
 type caseManagerMock struct{}

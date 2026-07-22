@@ -87,9 +87,11 @@ func TestInitUploadValidation(t *testing.T) {
 		t.Errorf("Expected validation error code, got %v", response["error_code"])
 	}
 }
+
 // Stub repository structure for package testing compilations
 type repository struct{}
-func (repository) NewRepository(db interface{}) *repository { return &repository{} }
-func (repository) SaveMetadata(ctx interface{}, m interface{}) error { return nil }
+
+func (repository) NewRepository(db interface{}) *repository                      { return &repository{} }
+func (repository) SaveMetadata(ctx interface{}, m interface{}) error             { return nil }
 func (repository) CheckDuplicate(ctx interface{}, h string) (interface{}, error) { return nil, nil }
-func (repository) LogCustody(ctx interface{}, c interface{}) error { return nil }
+func (repository) LogCustody(ctx interface{}, c interface{}) error               { return nil }

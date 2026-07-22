@@ -64,7 +64,7 @@ func (h *Handlers) GetRiskScore(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{
-		"account_id":          accountID,
+		"account_id":           accountID,
 		"composite_risk_score": score,
 	})
 }

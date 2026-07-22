@@ -5,17 +5,17 @@ import (
 )
 
 type AccountVerificationResult struct {
-	AccountNumber string  `json:"account_number"`
-	AccountName   string  `json:"account_name"`
-	IsValid       bool    `json:"is_valid"`
-	Status        string  `json:"status"`
-	BankCode      string  `json:"bank_code"`
+	AccountNumber string `json:"account_number"`
+	AccountName   string `json:"account_name"`
+	IsValid       bool   `json:"is_valid"`
+	Status        string `json:"status"`
+	BankCode      string `json:"bank_code"`
 }
 
 type UPIVerificationResult struct {
-	UPIID       string  `json:"upi_id"`
-	AccountName string  `json:"account_name"`
-	IsValid     bool    `json:"is_valid"`
+	UPIID       string `json:"upi_id"`
+	AccountName string `json:"account_name"`
+	IsValid     bool   `json:"is_valid"`
 }
 
 type FreezeResult struct {

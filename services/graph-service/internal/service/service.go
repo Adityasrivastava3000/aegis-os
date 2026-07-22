@@ -46,10 +46,10 @@ func (s *Service) AddRelationship(ctx context.Context, sLabel, sID, tLabel, tID,
 	}
 
 	_ = s.producer.PublishEvent(ctx, "scam.graph.status", "graph.updated", map[string]interface{}{
-		"action":      "CREATE_RELATIONSHIP",
-		"source_id":   sID,
-		"target_id":   tID,
-		"rel_type":    relType,
+		"action":    "CREATE_RELATIONSHIP",
+		"source_id": sID,
+		"target_id": tID,
+		"rel_type":  relType,
 	})
 
 	return nil

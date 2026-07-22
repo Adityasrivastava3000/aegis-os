@@ -60,7 +60,7 @@ func (ec *EventConsumer) processEvent(ctx context.Context, payload EventPayload)
 		var riskEvent KafkaRiskEvent
 		if err := json.Unmarshal(bytes, &riskEvent); err == nil {
 			utils.Log.Info("Syncing risk index update for bank account", zap.String("hash", riskEvent.AccountHash), zap.Float64("risk", riskEvent.RiskIndex))
-			
+
 			// Find account by number/hash reference and update risk
 			acc, err := ec.repo.GetAccountByNumber(ctx, riskEvent.AccountHash)
 			if err == nil && acc != nil {

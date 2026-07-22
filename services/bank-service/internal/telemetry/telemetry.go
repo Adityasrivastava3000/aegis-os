@@ -15,8 +15,8 @@ import (
 )
 
 func InitTracer(ctx context.Context, endpoint string) (*sdktrace.TracerProvider, error) {
-	conn, err := grpc.DialContext(ctx, endpoint, 
-		grpc.WithTransportCredentials(insecure.NewCredentials()), 
+	conn, err := grpc.DialContext(ctx, endpoint,
+		grpc.WithTransportCredentials(insecure.NewCredentials()),
 		grpc.WithBlock(),
 	)
 	if err != nil {

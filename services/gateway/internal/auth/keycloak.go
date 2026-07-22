@@ -9,7 +9,7 @@ import (
 )
 
 type Claims struct {
-	Username    string               `json:"preferred_username"`
+	Username    string              `json:"preferred_username"`
 	RealmAccess map[string][]string `json:"realm_access"`
 	jwt.RegisteredClaims
 }
